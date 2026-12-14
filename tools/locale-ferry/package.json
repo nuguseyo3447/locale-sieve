@@ -1,0 +1,24 @@
+{
+  "name": "locale-ferry",
+  "version": "0.1.0",
+  "description": "Preview three-way migrations of nested localization files and recover displaced translations.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "locale-ferry": "./cli.js"
+  },
+  "exports": "./index.js",
+  "files": [
+    "*.js",
+    "!*.test.js",
+    "examples",
+    "app.html",
+    "preview.png"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

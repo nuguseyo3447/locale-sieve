@@ -1,0 +1,9 @@
+{
+  "checkout": {
+    "submit": "Pay {total}",
+    "items": "{n} items"
+  },
+  "account": "My profile",
+  "drawer": "Close",
+  "delivery": "Free delivery"
+}

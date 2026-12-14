@@ -1,0 +1,24 @@
+{
+  "name": "section-relay",
+  "version": "0.1.0",
+  "description": "Review translated Markdown by section with content fingerprints and fenced example checks.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "section-relay": "./cli.js"
+  },
+  "exports": "./index.js",
+  "files": [
+    "*.js",
+    "!*.test.js",
+    "examples",
+    "app.html",
+    "preview.png"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

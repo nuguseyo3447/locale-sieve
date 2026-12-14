@@ -1,3 +1,5 @@
 * text=auto eol=lf
 locale-sieve.html linguist-generated=true
 *.png binary
+tools/*/app.html linguist-generated=true
+tools/locale-ferry/sieve.js linguist-generated=true

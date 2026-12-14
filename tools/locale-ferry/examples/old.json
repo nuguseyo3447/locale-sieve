@@ -1,0 +1,10 @@
+{
+  "bag": {
+    "pay": "Pay {total}",
+    "count": "{n} items"
+  },
+  "account": "Profile",
+  "toolbar": "Close",
+  "dialog": "Close",
+  "obsolete": "Legacy view"
+}

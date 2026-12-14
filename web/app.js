@@ -1,7 +1,7 @@
 const labels = {
   en: {
     title: 'Compare translations',
-    hint: 'Drop a JSON file into each panel or paste your text. Results update as you type.',
+    hint: 'Drop or paste JSON into each panel.',
     example: 'Load example',
     export: 'Export JSON',
     load: 'Open file',
@@ -12,7 +12,7 @@ const labels = {
     syntax: 'Placeholders',
     auto: 'Auto',
     off: 'Off',
-    footer: 'Select an issue to jump to its line. Paths use JSON Pointer.',
+    footer: 'Select a row to jump to the line.',
     swap: 'Swap source and translation',
     replace: 'Replace your edits with the example?',
     all: 'All issues',
@@ -35,18 +35,18 @@ const labels = {
   },
   ko: {
     title: '번역 파일 비교',
-    hint: '각 칸에 JSON 파일을 끌어다 놓거나 내용을 붙여 넣으세요. 입력하면 바로 검사합니다.',
+    hint: 'JSON 파일을 끌어 놓거나 내용을 붙여 넣으세요.',
     example: '예제 불러오기',
     export: 'JSON 저장',
     load: '파일 열기',
     source: '원본',
     target: '번역본',
-    local: '파일은 기기 안에서만 처리됩니다',
+    local: '파일 전송 없음',
     results: '검사 결과',
     syntax: '변수 형식',
     auto: '자동',
     off: '끄기',
-    footer: '문제를 누르면 해당 줄로 이동합니다. 경로는 JSON Pointer 형식입니다.',
+    footer: '결과를 누르면 해당 줄로 이동합니다.',
     swap: '원본과 번역본 바꾸기',
     replace: '편집 중인 내용을 예제로 바꿀까요?',
     all: '전체',
@@ -56,8 +56,8 @@ const labels = {
     placeholder: '변수 불일치',
     type: '자료형',
     passed: '개 통과',
-    clean: '문제가 발견되지 않았습니다.',
-    invalid: '위 입력 오류를 해결하면 다시 검사합니다.',
+    clean: '오류 없음',
+    invalid: '입력 오류를 수정하세요.',
     blank: '두 칸 모두 JSON 객체를 입력하세요.',
     edited: '편집됨',
     more: '더 보기',
@@ -65,7 +65,7 @@ const labels = {
     large: '5 MiB를 초과합니다. CLI를 사용하세요.',
     many: '한 번에 한 파일만 넣어 주세요.',
     emptyData: '비교할 값이 없습니다.',
-    waiting: '파일을 읽는 중입니다…',
+    waiting: '파일 읽는 중…',
   },
 };
 const $ = (selector) => document.querySelector(selector);
@@ -89,13 +89,13 @@ function explanation(issue) {
   if (language === 'en') return describeIssue(issue);
   switch (issue.code) {
     case 'missing':
-      return '번역본에 키가 없습니다';
+      return '번역본에 없는 키';
     case 'extra':
-      return '원본에 없는 키입니다';
+      return '원본에 없는 키';
     case 'empty':
-      return '번역이 비어 있습니다';
+      return '빈 문자열 또는 공백';
     case 'type':
-      return '원본은 ' + issue.expected + ', 번역본은 ' + issue.actual + '입니다';
+      return issue.expected + ' → ' + issue.actual;
     case 'placeholder':
       return [
         issue.missing.length && '누락 ' + issue.missing.join(', '),

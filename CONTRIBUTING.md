@@ -32,3 +32,15 @@ npm run test:browser
 Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite injects the built HTML into an offline tab, checks four viewport sizes, edits inputs, opens files and compares downloaded reports to the core. It also fails on unexpected network requests.
 
 Before submitting a change, explain how to reproduce the original behavior, what changed and which checks you ran. Include a screenshot for a visible UI change.
+
+## Companion projects
+
+Each subdirectory listed in [the tools guide](tools/README.md) contains a standalone Node package with its own CLI, tests and examples. The shared offline templates live in `tools/web/`. Update them or the relevant `index.js`, then run `npm run build`. This also copies the current Locale Sieve engine into Locale Ferry. Commit the generated files. The browser suite tests both languages and compares downloaded reports with the JS APIs.
+
+Section Relay checks the English and Korean tools guides on every `npm run check`. If you edit either, review the corresponding section in both languages, compare the commands, and create a candidate baseline using the following command.
+
+```sh
+node tools/section-relay/cli.js snapshot tools/README.md tools/README.ko.md > review.next.json
+```
+
+Review the changed section hashes against `tools/review.json` before replacing it. Do not update the baseline automatically in CI.

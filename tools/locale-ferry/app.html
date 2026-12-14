@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Locale Ferry</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+  color: #192637;
+  background: white;
+  --border: #dbe2ea;
+  --soft: #5a687b;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+body {
+  margin: 0;
+  --accent: #2858cc;
+  --tint: #ecf2ff;
+}
+body.plural-pairs {
+  --accent: #00775e;
+  --tint: #e4f7ef;
+}
+body.section-relay {
+  --accent: #6a46bd;
+  --tint: #f0ebff;
+}
+[hidden],
+.mark path {
+  display: none !important;
+}
+.locale-ferry .ferry,
+.plural-pairs .plural,
+.section-relay .relay {
+  display: block !important;
+}
+.wrap {
+  margin: auto;
+  width: min(1160px, 92%);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.top,
+.lang,
+button,
+.title,
+.resultbar,
+.fieldtop,
+#buttons,
+footer,
+#summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top {
+  min-height: 58px;
+}
+.top strong {
+  font-size: 19px;
+  letter-spacing: -0.8px;
+  margin-right: auto;
+}
+.mark {
+  width: 29px;
+  color: var(--accent);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button {
+  background: white;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 5px;
+  min-height: 35px;
+  padding: 6px 12px;
+  gap: 7px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  justify-content: center;
+}
+button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 17px;
+}
+button:hover:enabled {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button.primary:hover:enabled {
+  background: var(--accent);
+  color: white;
+  filter: brightness(0.9);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.lang {
+  gap: 2px;
+  background: #f0f3f7;
+  border-radius: 5px;
+  padding: 3px;
+}
+.lang button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--soft);
+}
+.lang [aria-pressed='true'] {
+  background: #fff;
+  color: var(--accent);
+}
+.title,
+.resultbar,
+footer,
+.fieldtop {
+  justify-content: space-between;
+}
+.title {
+  margin: 24px 0 18px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+h1,
+h2,
+p,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+p {
+  color: var(--soft);
+  margin-top: 4px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#inputs {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.field,
+.options,
+#report,
+#error {
+  min-width: 0;
+  background: white;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.fieldtop {
+  padding: 8px 12px 8px 15px;
+  background: #f7f8fa;
+  border-bottom: 1px solid #e9edf4;
+}
+.fieldtop label,
+.options label {
+  font-weight: 650;
+}
+.fieldtop label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.fieldtop button {
+  min-height: 29px;
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+textarea {
+  border: none;
+  display: block;
+  resize: vertical;
+  width: 100%;
+  height: 207px;
+  min-height: 108px;
+  padding: 12px 15px;
+  background: white;
+  line-height: 1.55;
+  font-family: var(--mono);
+  font-size: 13px;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #283344;
+  overflow: auto;
+}
+textarea:focus-visible {
+  outline-offset: -3px;
+}
+.options {
+  grid-column: 1/-1;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.7fr 1fr 1.5fr;
+}
+.options label {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 7px;
+}
+.options div {
+  min-width: 0;
+}
+.options input,
+.options select {
+  width: 100%;
+  background: #fbfcfe;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 5px;
+  height: 42px;
+}
+.options input {
+  font-family: var(--mono);
+}
+.resultbar {
+  margin: 24px 0 10px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.55px;
+}
+#buttons {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#error {
+  padding: 20px;
+  background: #fff3f0;
+  color: #a23c31;
+  overflow-wrap: anywhere;
+}
+#summary {
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  gap: 8px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--soft);
+}
+.stat strong {
+  color: #18283b;
+  font-variant-numeric: tabular-nums;
+}
+#output {
+  min-width: 0;
+}
+.scroll {
+  max-height: 600px;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  text-align: left;
+}
+td,
+th {
+  padding: 9px 16px;
+  border-bottom: 1px solid #edf0f5;
+  overflow-wrap: anywhere;
+  min-width: 100px;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9fc;
+  font-size: 12px;
+  color: var(--soft);
+  font-weight: 600;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr:hover {
+  background: #fcfcff;
+}
+small {
+  color: var(--soft);
+  font-size: 12px;
+}
+code,
+pre {
+  font: 13px/1.55 var(--mono);
+}
+td code {
+  white-space: pre-wrap;
+}
+.tag {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.plural-pairs .tag {
+  font: 13px var(--mono);
+}
+.good,
+.one {
+  color: #0b6955;
+}
+.warn,
+.few {
+  color: #8a500f;
+}
+.bad,
+.zero {
+  color: #af3344;
+}
+.other {
+  color: var(--soft);
+}
+.two,
+.many {
+  color: #3259ab;
+}
+#note {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  background: white;
+}
+details {
+  border-top: 1px solid var(--border);
+}
+summary {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 13px;
+}
+pre {
+  max-height: 280px;
+  overflow: auto;
+  background: #152038;
+  color: #e2f1ff;
+  padding: 20px;
+  white-space: pre;
+}
+footer {
+  font-size: 12px;
+  color: var(--soft);
+  padding: 19px 0 28px;
+  flex-wrap: wrap;
+}
+@media (max-width: 820px) {
+  #inputs,
+  .options {
+    grid-template-columns: 1fr;
+  }
+  .options {
+    padding: 0;
+    gap: 12px;
+  }
+  textarea {
+    height: 132px;
+  }
+
+  .title {
+    margin: 23px 0 17px;
+  }
+
+  .top {
+    min-height: 62px;
+    gap: 7px;
+  }
+  .mark {
+    width: 30px;
+  }
+  .top strong {
+    font-size: 18px;
+  }
+  .fieldtop {
+    padding: 9px 12px;
+  }
+  .lang button {
+    padding: 4px 8px;
+  }
+  .resultbar {
+    margin: 20px 0 12px;
+  }
+  button {
+    font-size: 12px;
+    padding: 7px 11px;
+    min-height: 36px;
+  }
+  td,
+  th {
+    padding: 11px 14px;
+    min-width: 85px;
+  }
+  .locale-ferry table,
+  .section-relay table {
+    min-width: 550px;
+  }
+}
+@media (max-width: 360px) {
+  .mark {
+    width: 26px;
+  }
+  .top strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 820px) {
+  .plural-pairs td,
+  .plural-pairs th {
+    min-width: 0;
+    padding: 10px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .plural-pairs .tag {
+    font-size: 12px;
+  }
+  #summary {
+    gap: 6px 14px;
+    padding: 10px 12px;
+  }
+  .stat {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .plural-pairs td:first-child,
+  .plural-pairs th:first-child {
+    position: sticky;
+    left: 0;
+    background: #f6faf9;
+    border-right: 1px solid var(--border);
+  }
+  .plural-pairs th:first-child {
+    z-index: 2;
+  }
+  body:not(.plural-pairs) table {
+    min-width: 0;
+  }
+  body:not(.plural-pairs) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  body:not(.plural-pairs) table,
+  body:not(.plural-pairs) tbody,
+  body:not(.plural-pairs) tr {
+    display: block;
+  }
+  body:not(.plural-pairs) tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  body:not(.plural-pairs) td {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 6px;
+    justify-items: start;
+    align-items: center;
+    border: 0;
+    padding: 4px 15px;
+  }
+  body:not(.plural-pairs) td:before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--soft);
+  }
+  body:not(.plural-pairs) .scroll {
+    max-height: none;
+  }
+}
+</style>
+</head>
+<body class="locale-ferry">
+<header><div class="wrap top">
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="currentColor"/>
+    <g fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7">
+      <path class="ferry" d="M9 14H30L25 9M31 26H10L15 31M15 20H25"/>
+      <path class="plural" d="M10 12h5q5 0 5 8t5 8h5M10 28h5q5 0 5-8t5-8h5"/>
+      <path class="relay" d="M11 10h18M11 16h12M11 22h6M20 26l4 4 7-9"/>
+    </g>
+  </svg>
+  <strong>Locale Ferry</strong>
+
+  <div class="lang"><button id="en" lang="en">EN</button><button id="ko" lang="ko">한국어</button></div>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <div><h1 id="headline"></h1><p id="subtitle"></p></div>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-5-1a8 8 0 1 1 2 8"/></svg><span></span></button>
+  </div>
+  <section id="inputs"></section>
+  <div class="resultbar"><h2 id="resulttitle"></h2><div id="buttons">
+    <button id="secondary" hidden></button>
+    <button class="primary" id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span></span></button>
+  </div></div>
+  <div id="error" role="alert" hidden></div>
+  <div id="report" hidden>
+    <div id="summary" role="status"></div>
+    <div id="output"></div>
+    <p id="note"></p>
+  </div>
+  <footer><span id="foot"></span></footer>
+</main>
+<script>
+'use strict';
+const settings = {"name":"locale-ferry","title":"Locale Ferry","samples":["{\n  \"bag\": {\n    \"pay\": \"Pay {total}\",\n    \"count\": \"{n} items\"\n  },\n  \"account\": \"Profile\",\n  \"toolbar\": \"Close\",\n  \"dialog\": \"Close\",\n  \"obsolete\": \"Legacy view\"\n}","{\n  \"checkout\": {\n    \"submit\": \"Pay {total}\",\n    \"items\": \"{n} items\"\n  },\n  \"account\": \"My profile\",\n  \"drawer\": \"Close\",\n  \"delivery\": \"Free delivery\"\n}","{\n  \"bag\": {\n    \"pay\": \"{total} 결제\",\n    \"count\": \"상품 {n}개\"\n  },\n  \"account\": \"프로필\",\n  \"toolbar\": \"종료\",\n  \"dialog\": \"닫기\",\n  \"obsolete\": \"이전 화면\"\n}"]};
+// Both the CLI and the offline page use this module. No filesystem or DOM access.
+const own = (object, key) => Object.hasOwn(object, key);
+const kind = (value) => (value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value);
+const child = (path, key) => path + '/' + String(key).replaceAll('~', '~0').replaceAll('/', '~1');
+
+class CatalogError extends Error {
+  constructor(message, line = null) {
+    super(message);
+    this.name = 'CatalogError';
+    this.line = line;
+  }
+}
+
+// JSON.parse validates the grammar. A second pass indexes key locations before
+// duplicate properties can disappear from the comparison. Decode keys so that
+// "a" and "\u0061" in the same object count as a duplicate.
+function indexLines(text) {
+  const tokens = /"(?:[^"\\]|\\.)*"|[{}[\],:]|[^\s{}[\],:"]+/g;
+  const lines = new Map();
+  let end = 0;
+  let line = 1;
+  function next() {
+    const match = tokens.exec(text);
+    for (let i = end; i < match.index; i++) {
+      if (text[i] === '\n' || (text[i] === '\r' && text[i + 1] !== '\n')) line++;
+    }
+    end = tokens.lastIndex;
+    return match[0];
+  }
+  function visit(token, path, depth) {
+    if (depth > 128) throw new CatalogError('Nesting exceeds 128 levels', line);
+    const object = token === '{';
+    if (!object && token !== '[') return;
+    let index = 0;
+    let item = next();
+    while (item !== (object ? '}' : ']')) {
+      const key = object ? JSON.parse(item) : index++;
+      const pointer = child(path, key);
+      if (lines.has(pointer)) {
+        throw new CatalogError('Duplicate key ' + JSON.stringify(pointer), line);
+      }
+      lines.set(pointer, line);
+      if (object) {
+        next(); // colon
+        item = next();
+      }
+      visit(item, pointer, depth + 1);
+      item = next();
+      if (item === ',') item = next();
+    }
+  }
+  const start = next();
+  lines.set('', line);
+  visit(start, '', 0);
+  return lines;
+}
+
+function parseCatalog(input) {
+  const text = input.replace(/^\uFEFF/, '');
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch (error) {
+    const location = error.message.match(/line (\d+) column (\d+)/i);
+    // Do not echo translation contents from engine-specific error messages.
+    throw new CatalogError(
+      'Invalid JSON' + (location ? ' at column ' + location[2] : ''),
+      location ? Number(location[1]) : null,
+    );
+  }
+  if (kind(value) !== 'object') throw new CatalogError('Expected a JSON object at the root');
+  return { value, lines: indexLines(text) };
+}
+
+// Keep the interpolation style significant. Order and repetition can change
+// between languages. This is deliberately not a full ICU MessageFormat parser.
+function placeholders(text, syntax) {
+  const names = new Set();
+  const pattern =
+    /\{\{\s*(-\s*)?([\p{L}\p{N}\p{M}_.$-]+)\s*(?:,[^{}]*)?\}\}|\$\{\s*([\p{L}\p{N}\p{M}_.$-]+)\s*\}|(?<!\{)\{\s*([\p{L}\p{N}\p{M}_.$-]+)\s*\}(?!\})/gu;
+  for (const [, raw, double, dollar, single] of text.matchAll(pattern)) {
+    if (double && (syntax === 'auto' || syntax === 'double')) {
+      names.add('{{' + (raw ? '- ' : '') + double + '}}');
+    }
+    if (dollar && (syntax === 'auto' || syntax === 'dollar')) names.add('${' + dollar + '}');
+    if (single && (syntax === 'auto' || syntax === 'single')) names.add('{' + single + '}');
+  }
+  return names;
+}
+
+const syntaxes = ['auto', 'double', 'single', 'dollar', 'off'];
+
+function compareCatalogs(source, target, { syntax = 'auto' } = {}) {
+  if (!syntaxes.includes(syntax)) throw new RangeError('Unknown placeholder syntax: ' + syntax);
+  const issues = [];
+  let passed = 0;
+  function report(code, path, details = {}) {
+    issues.push({
+      code,
+      path,
+      sourceLine: source.lines.get(path) ?? null,
+      targetLine: target.lines.get(path) ?? null,
+      ...details,
+    });
+  }
+  function walk(a, b, path) {
+    const type = kind(a);
+    if (type !== kind(b)) {
+      report('type', path, { expected: type, actual: kind(b) });
+      return;
+    }
+    if (type === 'object' || type === 'array') {
+      for (const key of Object.keys(a)) {
+        const pointer = child(path, key);
+        if (own(b, key)) walk(a[key], b[key], pointer);
+        else report('missing', pointer);
+      }
+      for (const key of Object.keys(b)) {
+        if (!own(a, key)) report('extra', child(path, key));
+      }
+      return;
+    }
+    if (type === 'string') {
+      if (a.trim() && !b.trim()) {
+        report('empty', path);
+        return;
+      }
+      if (syntax !== 'off') {
+        const expected = placeholders(a, syntax);
+        const actual = placeholders(b, syntax);
+        const missing = [...expected].filter((name) => !actual.has(name));
+        const extra = [...actual].filter((name) => !expected.has(name));
+        if (missing.length || extra.length) {
+          report('placeholder', path, { missing, extra });
+          return;
+        }
+      }
+    }
+    passed++;
+  }
+  walk(source.value, target.value, '');
+  return { passed, issues };
+}
+
+function compare(sourceText, targetText, options) {
+  return compareCatalogs(parseCatalog(sourceText), parseCatalog(targetText), options);
+}
+
+function describeIssue(issue) {
+  switch (issue.code) {
+    case 'missing':
+      return 'Key missing from translation';
+    case 'extra':
+      return 'Key absent from source';
+    case 'empty':
+      return 'Translation is blank';
+    case 'type':
+      return 'Expected ' + issue.expected + ', got ' + issue.actual;
+    case 'placeholder':
+      return [
+        issue.missing.length && 'Missing ' + issue.missing.join(', '),
+        issue.extra.length && 'Unexpected ' + issue.extra.join(', '),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+  }
+}
+
+
+function catalog(text, label) {
+  let doc;
+  try {
+    doc = parseCatalog(text);
+  } catch (error) {
+    throw new Error(label + ': ' + error.message + (error.line ? ' (line ' + error.line + ')' : ''));
+  }
+  const values = new Map(),
+    byText = new Map();
+  mapLeaves(doc.value, '', (value, path) => {
+    if (typeof value !== 'string') throw new Error(label + ': expected string or object at ' + path);
+    values.set(path, value);
+    if (!byText.has(value)) byText.set(value, []);
+    byText.get(value).push(path);
+  });
+  return { doc, values, byText };
+}
+
+// Build the result from the new source shape, never by assigning untrusted keys.
+function mapLeaves(value, path, fn) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return fn(value, path);
+  return Object.fromEntries(
+    Object.entries(value).map(([key, childValue]) => {
+      const pointer = path + '/' + key.replaceAll('~', '~0').replaceAll('/', '~1');
+      return [key, mapLeaves(childValue, pointer, fn)];
+    }),
+  );
+}
+
+function migrate(oldText, newText, translationText) {
+  const old = catalog(oldText, 'old source');
+  const next = catalog(newText, 'new source');
+  const target = catalog(translationText, 'translation');
+  const issues = compareCatalogs(old.doc, target.doc).issues;
+  const unsafe = new Set(
+    issues.filter((i) => i.code === 'placeholder' || i.code === 'empty').map((i) => i.path),
+  );
+  const consumed = new Set(),
+    actions = [];
+  const counts = { kept: 0, moved: 0, review: 0, retired: 0 };
+  const draft = mapLeaves(next.doc.value, '', (value, path) => {
+    const line = next.doc.lines.get(path);
+    let from = path;
+    function review(reason, candidates) {
+      counts.review++;
+      actions.push({ status: 'review', path, line, reason, ...(candidates ? { candidates } : {}) });
+      return '';
+    }
+    if (old.values.has(path)) {
+      if (old.values.get(path) !== value) return review('source-changed');
+    } else {
+      if (target.values.has(path)) return review('occupied-destination');
+      const candidates = old.byText.get(value) || [];
+      if (!value.trim() || !candidates.length) return review('new');
+      if (candidates.length !== 1 || next.byText.get(value).length !== 1)
+        return review('ambiguous', candidates.slice(0, 5));
+      from = candidates[0];
+      if (next.values.has(from)) return review('source-key-reused', [from]);
+    }
+    if (!target.values.has(from)) return review('untranslated', [from]);
+    if (unsafe.has(from)) return review('invalid-translation', [from]);
+    consumed.add(from);
+    if (from === path) counts.kept++;
+    else {
+      counts.moved++;
+      actions.push({ status: 'moved', from, path, line });
+    }
+    return target.values.get(from);
+  });
+  const retired = [];
+  for (const [path, translation] of target.values) {
+    if (!consumed.has(path)) retired.push({ path, translation, source: old.values.get(path) ?? null });
+  }
+  counts.retired = retired.length;
+  return { counts, draft, actions, retired };
+}
+
+const $ = (selector) => document.querySelector(selector);
+const ferry = settings.name === 'locale-ferry',
+  plural = settings.name === 'plural-pairs';
+let lang = navigator.language.startsWith('ko') ? 'ko' : 'en';
+const tr = (en, ko) => (lang === 'ko' ? ko : en);
+const ui = {
+  'locale-ferry': [
+    ['Move translation keys', '번역 키 이동'],
+    [
+      'Only exact, unique matches move automatically.',
+      '원문이 같고 중복이 없으면 기존 번역을 옮깁니다.',
+    ],
+    ['Changes', '변경 내역'],
+    ['Previous source', '이전 원문'],
+    ['New source', '새 원문'],
+    ['Translation', '기존 번역'],
+  ],
+  'plural-pairs': [
+    ['Plural tests', '복수형 테스트'],
+    ['Separate locale codes and numbers with commas.', '언어 코드와 숫자는 쉼표로 구분하세요.'],
+    ['Results', '결과'],
+    ['Locales (2–8)', '언어 코드 (2~8개)'],
+    ['Rule', '규칙'],
+    ['Numbers (optional)', '숫자 (선택)'],
+  ],
+  'section-relay': [
+    ['Markdown changes', '문단별 변경 내역'],
+    [
+      'Start each section with <!-- relay:id --> in both files.',
+      '두 문서의 같은 문단 앞에 <!-- relay:id -->를 붙이세요.',
+    ],
+    ['Results', '비교 결과'],
+    ['Source Markdown', '원문'],
+    ['Translation', '번역문'],
+    ['Baseline JSON (optional)', '비교 기준 JSON (선택)'],
+  ],
+}[settings.name];
+const names = {
+  moved: ['Move', '이동'],
+  review: ['Review', '검토'],
+  new: ['New key', '새 키'],
+  'source-changed': ['Source changed', '원문 수정'],
+  ambiguous: ['Repeated text', '같은 문구가 여러 개'],
+  'invalid-translation': ['Blank or mismatched variables', '빈 번역 또는 변수 불일치'],
+  'source-key-reused': ['Old key still in use', '기존 키 사용 중'],
+  'occupied-destination': ['Translation already present', '이미 번역이 있는 키'],
+  untranslated: ['No translation', '기존 번역 없음'],
+  clean: ['Unchanged', '변경 없음'],
+  paired: ['Paired', 'ID 일치'],
+  added: ['Added', '추가'],
+  deleted: ['Removed from both', '양쪽에서 삭제'],
+  missing: ['Translation missing', '번역 누락'],
+  orphan: ['Source missing', '원문 누락'],
+  'code-drift': ['Example mismatch', '코드 불일치'],
+  'source-edited': ['Source edited', '원문 수정'],
+  'translation-edited': ['Translation edited', '번역 수정'],
+  'both-edited': ['Both edited', '양쪽 수정'],
+};
+const meaning = (code) => tr(...names[code]);
+const fieldNames = ui.slice(3);
+const inputs = [];
+const pendingFiles = new Map(),
+  errors = new Map();
+let revision = 0,
+  dirty = false;
+function el(tag, text, cls) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+function addInputs() {
+  const parent = $('#inputs');
+  const container = plural ? el('div', undefined, 'options') : parent;
+  if (plural) parent.append(container);
+  fieldNames.forEach((_, i) => {
+    const field = el('div', undefined, plural ? 'option' : 'field');
+    const control = el(plural ? (i === 1 ? 'select' : 'input') : 'textarea');
+    control.id = 'input' + i;
+    const label = el('label');
+    label.htmlFor = control.id;
+    const top = el('div', undefined, plural ? '' : 'fieldtop');
+
+    label.append(el('span'));
+    top.append(label);
+    if (plural && i === 1) {
+      for (const type of ['cardinal', 'ordinal']) {
+        const option = el('option', type);
+        option.value = type;
+        control.append(option);
+      }
+    }
+    if (!plural) {
+      const file = el('input');
+      file.type = 'file';
+      file.hidden = true;
+      file.accept = ferry || i === 2 ? '.json' : '.md,.markdown,.txt';
+      const open = el('button');
+      open.onclick = () => file.click();
+      file.onchange = async () => {
+        const chosen = file.files[0];
+        if (!chosen) return;
+        file.value = '';
+        const token = {};
+        pendingFiles.set(i, token);
+        errors.delete(i);
+        refresh();
+        try {
+          if (chosen.size > 5 * 1024 * 1024) throw new Error('5 MiB');
+          const buffer = await chosen.arrayBuffer();
+          if (pendingFiles.get(i) !== token) return;
+          control.value = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+          dirty = true;
+        } catch {
+          if (pendingFiles.get(i) !== token) return;
+          errors.set(i, chosen.name);
+        }
+        pendingFiles.delete(i);
+        refresh();
+      };
+      top.append(open, file);
+    }
+    control.spellcheck = false;
+    control.oninput = () => {
+      pendingFiles.delete(i);
+      errors.delete(i);
+      dirty = true;
+      refresh();
+    };
+    field.append(top, control);
+    container.append(field);
+    inputs.push(control);
+  });
+}
+function reset() {
+  const values = plural ? ['en, ko, ar, pl', 'cardinal', ''] : settings.samples;
+  inputs.forEach((input, i) => (input.value = values[i]));
+  pendingFiles.clear();
+  errors.clear();
+  dirty = false;
+  refresh();
+}
+function localize() {
+  document.documentElement.lang = lang;
+  for (const key of ['en', 'ko']) $('#' + key).setAttribute('aria-pressed', String(lang === key));
+
+  $('#headline').textContent = tr(...ui[0]);
+  $('#subtitle').textContent = tr(...ui[1]);
+  $('#resulttitle').textContent = tr(...ui[2]);
+  $('#reset span').textContent = tr('Load example', '예제 불러오기');
+  $('#save span').textContent = plural
+    ? tr('Save JSON', 'JSON 저장')
+    : tr('Save report', '보고서 저장');
+  $('#foot').textContent = tr(
+    'Files stay local. Changes aren’t saved automatically.',
+    '파일을 전송하거나 자동 저장하지 않습니다.',
+  );
+  fieldNames.forEach((name, i) => {
+    const title = tr(...name);
+    $('label[for="input' + i + '"] span').textContent = title;
+    if (!plural) {
+      const button = inputs[i].parentElement.querySelector('button');
+      button.textContent = tr('Open', '열기');
+      button.setAttribute('aria-label', button.textContent + ' · ' + title);
+    }
+  });
+  if (plural) {
+    inputs[1].options[0].textContent = tr('Cardinal', '기수');
+    inputs[1].options[1].textContent = tr('Ordinal', '서수');
+    inputs[2].placeholder = tr('Default sample', '비워 두면 기본값 사용');
+  }
+}
+function download(name, value) {
+  const link = el('a');
+  link.download = name + '.json';
+  link.href = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2) + '\n'], { type: 'application/json' }),
+  );
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+function summary(pairs) {
+  for (const [count, label] of pairs) {
+    const stat = el('div', undefined, 'stat');
+    stat.append(el('span', label), el('strong', count));
+    $('#summary').append(stat);
+  }
+}
+function table(headers, rows, render) {
+  const scroll = el('div', undefined, 'scroll');
+  scroll.tabIndex = 0;
+  const table = el('table');
+  const top = table.createTHead().insertRow();
+  for (const name of headers) top.append(el('th', name));
+  const body = table.createTBody();
+  for (const row of rows.slice(0, 500)) {
+    const tr = body.insertRow();
+    render(row).forEach((value, i) => {
+      const cell = tr.insertCell();
+      cell.dataset.label = headers[i];
+      cell.append(value);
+    });
+  }
+  scroll.append(table);
+  $('#output').append(scroll);
+  if (rows.length > 500)
+    $('#output').append(
+      el(
+        'p',
+        tr(
+          'First 500 rows. Download for all results.',
+          '처음 500개만 표시합니다. 전체 결과는 보고서에 있습니다.',
+        ),
+      ),
+    );
+}
+function details(title, object) {
+  const box = el('details');
+  box.append(el('summary', title), el('pre', JSON.stringify(object, null, 2)));
+  $('#output').append(box);
+}
+function secondary(text, name, object) {
+  const button = $('#secondary');
+  button.hidden = false;
+  button.textContent = text;
+  button.onclick = () => download(name, object);
+}
+function showFerry(r) {
+  const c = r.counts;
+  summary([
+    [c.kept, tr('Kept', '유지')],
+    [c.moved, tr('Moved', '이동')],
+    [c.review, tr('Review', '검토')],
+    [c.retired, tr('Unused', '미사용')],
+  ]);
+  if (r.actions.length)
+    table(
+      [
+        tr('Status', '상태'),
+        tr('New key', '새 키'),
+        tr('Old key or reason', '기존 키 또는 사유'),
+        tr('Line', '줄 번호'),
+      ],
+      r.actions,
+      (a) => [
+        el('span', meaning(a.status), 'tag ' + (a.from ? 'good' : 'warn')),
+        el('code', a.path),
+        a.from
+          ? el('code', a.from)
+          : meaning(a.reason) + (a.candidates ? ' · ' + a.candidates.join(', ') : ''),
+        String(a.line),
+      ],
+    );
+  details(tr('Preview draft', '초안 미리보기'), r.draft);
+  if (r.retired.length) details(tr('Unused translations', '미사용 번역'), r.retired);
+  secondary(tr('Save draft', '초안 저장'), 'translation.draft', r.draft);
+  $('#note').textContent = tr(
+    'Review items are blank in the draft. The report includes unused translations.',
+    '초안에는 검토할 항목을 비워 둡니다. 미사용 번역은 보고서에 남습니다.',
+  );
+}
+function showPlural(r) {
+  summary([
+    [r.examined, tr('Inputs', '입력')],
+    [r.observedPairs, tr('Pairs', '조합')],
+    [r.cases.length, tr('Cases', '테스트')],
+  ]);
+  table([tr('Number', '숫자'), ...r.locales], r.cases, (row) => [
+    el('code', row.text),
+    ...row.categories.map((x) => el('span', x, 'tag ' + x)),
+  ]);
+  const unseen = Object.entries(r.unseen)
+    .filter(([, v]) => v.length)
+    .map(([k, v]) => k + ' · ' + v.join(', '));
+  $('#note').textContent =
+    tr(
+      'Keep trailing zeros. Some languages distinguish 1 from 1.0.',
+      '언어에 따라 1과 1.0의 복수형이 다릅니다.',
+    ) +
+    (unseen.length ? tr(' Missing categories · ', ' 표본에 없는 범주 · ') + unseen.join(' / ') : '');
+}
+function showRelay(r) {
+  const all = r.sections.length;
+  summary([
+    [all, tr('Sections', '전체 문단')],
+    [all - r.pending, r.mode === 'review' ? tr('Unchanged', '변경 없음') : tr('Paired', '구조 일치')],
+    [r.pending, tr('Review', '검토')],
+  ]);
+  table(
+    [
+      tr('Section', '문단'),
+      tr('Status', '상태'),
+      tr('Source line', '원문 줄 번호'),
+      tr('Translation line', '번역문 줄 번호'),
+    ],
+    r.sections,
+    (row) => [
+      el('code', row.id),
+      el(
+        'span',
+        meaning(row.status),
+        'tag ' +
+          (['paired', 'clean'].includes(row.status)
+            ? 'good'
+            : row.status === 'code-drift'
+              ? 'bad'
+              : 'warn'),
+      ),
+      String(row.sourceLine ?? '—'),
+      String(row.targetLine ?? '—'),
+    ],
+  );
+  if (r.baseline) secondary(tr('Save baseline', '비교 기준 저장'), 'review', r.baseline);
+  $('#note').textContent =
+    (r.mode === 'structure' ? tr('Checked IDs and code only. ', 'ID와 코드만 비교했습니다. ') : '') +
+    (r.baseline
+      ? tr('Review both files before saving a baseline.', '두 문서를 검토한 뒤 비교 기준을 저장하세요.')
+      : tr(
+          'Match section IDs and code blocks before saving a baseline.',
+          '문단 ID와 코드가 일치해야 비교 기준을 저장할 수 있습니다.',
+        ));
+}
+async function refresh() {
+  const version = ++revision;
+  $('#save').disabled = true;
+  $('#secondary').hidden = true;
+  $('#report').hidden = true;
+  $('#error').hidden = true;
+  $('#output').replaceChildren();
+  $('#summary').replaceChildren();
+  try {
+    if (errors.size)
+      throw new Error(
+        tr('Choose a UTF-8 file up to 5 MiB. ', '5 MiB 이하의 UTF-8 파일을 선택하세요. ') +
+          [...errors.values()].join(', '),
+      );
+    if (pendingFiles.size) return;
+    const [a, b, c] = inputs.map((x) => x.value);
+    let result;
+    if (ferry) {
+      result = migrate(a, b, c);
+      showFerry(result);
+    } else if (plural) {
+      result = generate(a.trim().split(/[,\s]+/), {
+        type: b,
+        numbers: c.trim() ? c.trim().split(/[,\s]+/) : defaultNumbers(),
+      });
+      showPlural(result);
+    } else {
+      const report = await inspect(a, b, c.trim() ? JSON.parse(c) : undefined);
+      if (version !== revision) return;
+      showRelay(report);
+      result = { mode: report.mode, pending: report.pending, sections: report.sections };
+    }
+    $('#report').hidden = false;
+    $('#save').disabled = false;
+    $('#save').onclick = () => download(settings.name, result);
+  } catch (error) {
+    if (version !== revision) return;
+    $('#error').hidden = false;
+    $('#error').textContent = errorText(error);
+  }
+}
+addInputs();
+for (const key of ['en', 'ko'])
+  $('#' + key).onclick = () => {
+    lang = key;
+    localize();
+    refresh();
+  };
+$('#reset').onclick = () => {
+  if (!dirty || confirm(tr('Replace edits with the sample?', '편집 내용을 예제로 바꿀까요?'))) reset();
+};
+localize();
+reset();
+
+function errorText(error) {
+  if (error instanceof SyntaxError) return tr('Invalid baseline JSON.', '비교 기준 JSON 형식 오류');
+  if (lang === 'en') return error.message;
+  if (error instanceof RangeError && plural) return '언어 코드를 확인하세요.';
+  return error.message
+    .replace(/^old source: /, '이전 원문 · ')
+    .replace(/^new source: /, '새 원문 · ')
+    .replace(/^translation: /, '기존 번역 · ')
+    .replace(/Invalid JSON(?: at column (\d+))?/, (_, col) =>
+      col ? 'JSON 형식 오류 (' + col + '열)' : 'JSON 형식 오류',
+    )
+    .replace(/\(line (\d+)\)/, '($1줄)')
+    .replace('Duplicate key ', '중복 키 ')
+    .replace('expected string or object at ', '문자열 또는 객체만 허용 · ')
+    .replace('Expected a JSON object at the root', '최상위 값은 객체여야 합니다.')
+    .replace('Nesting exceeds 128 levels', '중첩 깊이 128단계 초과')
+    .replace('Choose 2–8 distinct locales.', '언어 코드를 2~8개 입력하세요.')
+    .replace('Duplicate locale.', '언어 코드가 중복됩니다.')
+    .replace('Unsupported locale in this runtime.', '이 브라우저에서 지원하지 않는 언어 코드입니다.')
+    .replace(
+      'Use unsigned decimal strings with 1–9 integer and up to 4 fraction digits.',
+      '0 이상, 정수부 9자리, 소수점 이하 4자리까지 입력하세요.',
+    )
+    .replace('Supply 1–5000 input numbers.', '숫자는 1~5,000개까지 입력하세요.')
+    .replace(/^Source line (\d+): /, '원문 $1줄 · ')
+    .replace(/^Translation line (\d+): /, '번역문 $1줄 · ')
+    .replace('duplicate section ', '중복 문단 ID ')
+    .replace('invalid section marker', '문단 ID 형식 오류')
+    .replace('start with <!-- relay:intro -->', '첫 줄에 <!-- relay:intro -->를 추가하세요.')
+    .replace('unclosed code fence', '코드 블록이 닫히지 않았습니다.')
+    .replace('no marked sections', '문단 ID가 없습니다.')
+    .replace('empty section ', '빈 문단 ')
+    .replace('Invalid review file', '비교 기준 파일 형식 오류')
+    .replace('Invalid review entry: ', '비교 기준 항목 오류 · ');
+}
+
+</script>
+</body>
+</html>

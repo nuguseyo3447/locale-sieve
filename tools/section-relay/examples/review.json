@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sections": {
+    "intro": {
+      "source": "f5511ac3831e6eb4b09b17d0ab6ac6b20128c2f36278beb9d208a5854ad9df78",
+      "translation": "77b26390379f13ea1e2724af33f11774dc16b7368710fc3a4ed3bc41c4a23064"
+    },
+    "run": {
+      "source": "c4ae5d6840d772578312d9d0be3050f675d8be2b44cefa401261c616ecb057c8",
+      "translation": "4b58fea53b2a5d23aa145ae1d9fd8df5354ee068c569eb4efa171dd2e09a0e2f"
+    },
+    "help": {
+      "source": "cf56f31671bcd89168b61827f1129b30fdfb738f31e583e3e01e049d777773a2",
+      "translation": "73a359fc58388d2194d75441ec448fef5c9892fc1b7e734461964161e09837bd"
+    }
+  }
+}

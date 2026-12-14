@@ -1,0 +1,24 @@
+{
+  "name": "plural-pairs",
+  "version": "0.1.0",
+  "description": "Generate compact multilingual plural tests with visible decimal precision and pairwise coverage.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "plural-pairs": "./cli.js"
+  },
+  "exports": "./index.js",
+  "files": [
+    "*.js",
+    "!*.test.js",
+    "examples",
+    "app.html",
+    "preview.png"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

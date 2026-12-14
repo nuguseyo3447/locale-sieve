@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sections": {
+    "overview": {
+      "source": "698cbca516480516b6eebd1ad5c4530a8580f95395c00c61055ffb2f59510fe5",
+      "translation": "e989f8f8595779fc5cfbee8f1a08fe0dbe21a621f66832e7b6861165d0130d8e"
+    },
+    "ferry": {
+      "source": "9ac09c236f21b09e9a7711c0485924213408756cc21dbb964cd4b038d1748b26",
+      "translation": "9d927b66f50bbe1a53d59a3d5a242990be2331985b148523f4e4fa6d94344f46"
+    },
+    "plural": {
+      "source": "ffe63844022eb5c9d9e719b9010e46bf0c87f54544fe092c8ab8d18b83436cea",
+      "translation": "43bcc551ed7a479b242e51524020c0f8ae60d25d877b0b1c57287a1afc1cd984"
+    },
+    "sections": {
+      "source": "f6cb40634771029f6297704c654756f30e83c69a853701c8c01a74b858eb4a9d",
+      "translation": "4ba64ff730cc0a30181afe387a9a1597766b6f409d97ce0cd7295c45f07a43c8"
+    }
+  }
+}

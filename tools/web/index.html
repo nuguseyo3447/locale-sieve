@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>/* CSS */</style>
+</head>
+<body class="@@NAME@@">
+<header><div class="wrap top">
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="currentColor"/>
+    <g fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7">
+      <path class="ferry" d="M9 14H30L25 9M31 26H10L15 31M15 20H25"/>
+      <path class="plural" d="M10 12h5q5 0 5 8t5 8h5M10 28h5q5 0 5-8t5-8h5"/>
+      <path class="relay" d="M11 10h18M11 16h12M11 22h6M20 26l4 4 7-9"/>
+    </g>
+  </svg>
+  <strong>@@TITLE@@</strong>
+
+  <div class="lang"><button id="en" lang="en">EN</button><button id="ko" lang="ko">한국어</button></div>
+</div></header>
+<main class="wrap">
+  <div class="title">
+    <div><h1 id="headline"></h1><p id="subtitle"></p></div>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-5-1a8 8 0 1 1 2 8"/></svg><span></span></button>
+  </div>
+  <section id="inputs"></section>
+  <div class="resultbar"><h2 id="resulttitle"></h2><div id="buttons">
+    <button id="secondary" hidden></button>
+    <button class="primary" id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span></span></button>
+  </div></div>
+  <div id="error" role="alert" hidden></div>
+  <div id="report" hidden>
+    <div id="summary" role="status"></div>
+    <div id="output"></div>
+    <p id="note"></p>
+  </div>
+  <footer><span id="foot"></span></footer>
+</main>
+<script>
+'use strict';
+/* SETTINGS */
+/* ENGINE */
+/* APP */
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "bag": {
+    "pay": "{total} 결제",
+    "count": "상품 {n}개"
+  },
+  "account": "프로필",
+  "toolbar": "종료",
+  "dialog": "닫기",
+  "obsolete": "이전 화면"
+}
