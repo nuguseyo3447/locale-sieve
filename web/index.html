@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Locale Sieve</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V4m-5 5 5-5 5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1 8"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="jump" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#3454df" rx="9"/><path d="M6 8h20l-2 4H8zM9 15h14l-2 4H11zM12 22h8l-2 4h-4z" fill="white"/></svg>
+      Locale Sieve
+    </div>
+    <span class="privacy"><svg class="icon"><use href="#lock"/></svg><span data-text="local"></span></span>
+    <div class="languages"><button id="en" lang="en">EN</button><button id="ko" lang="ko">한국어</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-text="title"></h1><p data-text="hint"></p></div>
+      <div class="actions">
+        <button id="example"><svg class="icon"><use href="#reset"/></svg><span data-text="example"></span></button>
+        <button class="primary" id="export"><svg class="icon"><use href="#download"/></svg><span data-text="export"></span></button>
+      </div>
+    </div>
+    <div class="editors">
+      <button id="reverse"><svg class="icon"><use href="#swap"/></svg></button>
+    </div>
+    <template id="panel">
+      <section class="panel">
+        <div class="filebar">
+          <label></label><span class="filename"></span>
+          <button class="load"><svg class="icon"><use href="#upload"/></svg><span data-text="load"></span></button>
+          <input type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="editor">
+          <pre class="numbers" aria-hidden="true"></pre>
+          <div class="field">
+            <pre class="paint" aria-hidden="true"></pre>
+            <textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" dir="ltr"></textarea>
+          </div>
+        </div>
+        <div class="error" role="alert" hidden></div>
+      </section>
+    </template>
+    <div class="results-head">
+      <h2 data-text="results"></h2>
+      <span id="status" role="status"></span>
+      <label class="syntax"><span data-text="syntax"></span>
+        <select id="syntax">
+          <option value="auto" data-text="auto"></option>
+          <option value="double">{{name}}</option>
+          <option value="single">{name}</option>
+          <option value="dollar">${name}</option>
+          <option value="off" data-text="off"></option>
+        </select>
+      </label>
+    </div>
+    <section class="report">
+      <div class="filters"></div>
+      <div id="rows"></div>
+      <button id="more" data-text="more" hidden></button>
+    </section>
+    <footer><span data-text="footer"></span><span>Locale Sieve · v<!-- VERSION --></span></footer>
+  </main>
+  <script>
+    'use strict';
+    /* CORE */
+    /* SAMPLES */
+    /* APP */
+  </script>
+</body>
+</html>

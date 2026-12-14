@@ -1,0 +1,10 @@
+{
+  "checkout": {
+    "welcome": "Welcome, {{name}}!",
+    "items": "{count} items",
+    "shipping": "Shipping address",
+    "total": "Total",
+    "pay": "Pay now"
+  },
+  "cancel": "Cancel"
+}

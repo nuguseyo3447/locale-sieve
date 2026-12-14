@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Locale Sieve</title>
+  <style>:root {
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    Arial,
+    sans-serif;
+  color: #17213a;
+  background: #f6f8fc;
+  --border: #dce2ed;
+  --muted: #58667f;
+  --blue: #304fd2;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+pre {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.bar,
+.brand,
+.privacy,
+.actions,
+button,
+.filebar,
+.intro,
+.syntax,
+.results-head,
+footer,
+.filters,
+#status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  height: 70px;
+  gap: 22px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.85px;
+  font-weight: 750;
+  gap: 11px;
+  margin-right: auto;
+}
+.brand svg {
+  width: 32px;
+}
+.privacy {
+  color: var(--muted);
+  font-size: 13px;
+}
+.icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+button,
+select {
+  color: #32405a;
+  font: inherit;
+  font-weight: 550;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  padding: 0 15px;
+  height: 39px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px #111e3f08;
+}
+button {
+  justify-content: center;
+}
+button:hover:enabled,
+select:hover {
+  background: #f0f3fa;
+  border-color: #adb9d1;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #8cafff;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  border-color: transparent;
+}
+.primary:hover:enabled {
+  background: #1c39b7;
+}
+.languages {
+  display: flex;
+  gap: 2px;
+  background: #eff2f8;
+  border-radius: 9px;
+  padding: 3px;
+}
+.languages button {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.languages [aria-pressed='true'] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #15254520;
+}
+.intro,
+footer {
+  justify-content: space-between;
+}
+.intro {
+  margin: 34px 0 23px;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+.editors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  position: relative;
+}
+.panel,
+.report {
+  background: white;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 5px #18386506;
+}
+.panel:focus-within,
+.panel.drag {
+  box-shadow: 0 0 0 3px #d9e3ff;
+  border-color: #7898fc;
+}
+.panel.drag {
+  opacity: 0.7;
+}
+.filebar {
+  height: 55px;
+  padding: 0 18px;
+  border-bottom: 1px solid #e6eaf2;
+  gap: 12px;
+}
+.filebar label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 650;
+}
+.filebar label:before,
+.badge:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4263eb;
+}
+.panel:last-child label:before {
+  background: #11987f;
+}
+.filename {
+  font: 12px var(--mono);
+  padding: 4px 7px;
+  background: #f2f4f9;
+  border-radius: 5px;
+  color: #535f76;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+}
+.load {
+  padding: 0 9px;
+  font-size: 13px;
+  height: 31px;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+.load svg {
+  width: 15px;
+}
+#reverse {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  height: 36px;
+  width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #19295212;
+}
+.editor {
+  height: 267px;
+  display: flex;
+}
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.numbers,
+.paint,
+textarea {
+  font: 14px/23px var(--mono);
+  letter-spacing: normal;
+  tab-size: 2;
+  white-space: pre;
+  padding: 16px 15px;
+  overflow: hidden;
+}
+.numbers {
+  text-align: right;
+  min-width: 46px;
+  padding-right: 12px;
+  padding-bottom: 40px;
+  user-select: none;
+  color: #748198;
+  background: #fafbfe;
+  border-right: 1px solid #edf0f7;
+  font-size: 12px;
+}
+.paint,
+textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+}
+.paint {
+  pointer-events: none;
+  color: #4b546b;
+}
+.key {
+  color: #314cb3;
+}
+.string {
+  color: #066f60;
+}
+textarea {
+  overflow: auto;
+  color: transparent;
+  caret-color: #151f38;
+  background: transparent;
+  resize: none;
+  outline: none;
+}
+textarea::selection {
+  background: #719dff52;
+}
+.plain textarea {
+  color: #17213a;
+}
+.error {
+  padding: 9px 16px;
+  background: #fff2f2;
+  color: #a6212c;
+  overflow-wrap: anywhere;
+}
+.results-head {
+  margin: 28px 0 13px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+#status {
+  font-size: 13px;
+  color: #13735b;
+  gap: 5px;
+  font-weight: 550;
+}
+.syntax {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+select {
+  height: 33px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+.filters {
+  flex-wrap: wrap;
+  padding: 12px 17px;
+  gap: 6px;
+}
+.filters:empty {
+  display: none;
+}
+.filters button {
+  font-size: 13px;
+  box-shadow: none;
+  border: 0;
+  height: 32px;
+  padding: 0 11px;
+  gap: 7px;
+  color: var(--muted);
+}
+.filters span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.filters [aria-pressed='true'] {
+  color: #253fb7;
+  background: #eaf0ff;
+  font-weight: 650;
+}
+.row {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  display: grid;
+  grid-template-columns: 148px 29% 1fr 125px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  border-top: 1px solid #e8ecf3;
+  min-height: 54px;
+  height: auto;
+  gap: 12px;
+  text-align: left;
+  padding: 11px 24px;
+  overflow-wrap: anywhere;
+}
+.row:hover:enabled {
+  background: #f8faff;
+  border-color: #e8ecf3;
+}
+.row:focus-visible {
+  outline-offset: -3px;
+}
+.row code {
+  font: 13px/1.45 var(--mono);
+  color: #222f4a;
+  white-space: pre-wrap;
+}
+.badge {
+  font-weight: 600;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 3px 9px;
+  justify-self: start;
+}
+.badge:before {
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+}
+.placeholder {
+  background: #fff4db;
+  color: #905009;
+}
+.missing {
+  background: #feecee;
+  color: #bb3043;
+}
+.extra {
+  background: #efecff;
+  color: #6646ba;
+}
+.empty {
+  background: #edf1f7;
+  color: #485671;
+}
+.type {
+  background: #def6fc;
+  color: #036485;
+}
+.location {
+  color: var(--muted);
+  justify-self: end;
+  font: 12px var(--mono);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.location .icon {
+  width: 14px;
+}
+.message {
+  text-align: center;
+  padding: 30px 18px;
+  color: var(--muted);
+}
+.clean {
+  color: #08785d;
+  font-weight: 600;
+}
+#more {
+  margin: 14px auto;
+}
+footer {
+  padding: 19px 0 30px;
+  font-size: 12px;
+  color: #606e84;
+}
+@media (max-width: 880px) {
+  .row {
+    grid-template-columns: 130px 1fr auto;
+    column-gap: 9px;
+    row-gap: 5px;
+  }
+  .detail {
+    grid-area: 2/2/3/4;
+  }
+  .editor {
+    height: 242px;
+  }
+  .numbers,
+  .paint,
+  textarea {
+    font-size: 13px;
+    line-height: 21px;
+    padding-left: 10px;
+  }
+  .numbers {
+    min-width: 35px;
+    padding-right: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .bar {
+    height: 58px;
+    gap: 9px;
+  }
+  .privacy {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  .intro {
+    margin: 22px 0 16px;
+    gap: 13px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  p {
+    font-size: 13px;
+  }
+  .actions button {
+    font-size: 13px;
+    height: 36px;
+    padding: 0 11px;
+  }
+  .editors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .filebar {
+    padding: 0 12px;
+    gap: 8px;
+    height: 48px;
+  }
+  .filebar label {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .editor {
+    height: 190px;
+  }
+  #reverse {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 32px;
+    height: 32px;
+  }
+  .results-head {
+    margin-top: 20px;
+    gap: 9px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .syntax span {
+    display: none;
+  }
+  .filters {
+    padding: 9px;
+    gap: 3px;
+  }
+  .filters button {
+    padding: 0 8px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px;
+  }
+  .row code {
+    grid-area: 2/1/3/3;
+  }
+  .detail {
+    grid-area: 3/1/4/3;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+@media (forced-colors: active) {
+  .paint {
+    display: none;
+  }
+  textarea {
+    color: CanvasText;
+  }
+  button[aria-pressed='true'] {
+    outline: 2px solid;
+  }
+}
+</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V4m-5 5 5-5 5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1 8"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="jump" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#3454df" rx="9"/><path d="M6 8h20l-2 4H8zM9 15h14l-2 4H11zM12 22h8l-2 4h-4z" fill="white"/></svg>
+      Locale Sieve
+    </div>
+    <span class="privacy"><svg class="icon"><use href="#lock"/></svg><span data-text="local"></span></span>
+    <div class="languages"><button id="en" lang="en">EN</button><button id="ko" lang="ko">한국어</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-text="title"></h1><p data-text="hint"></p></div>
+      <div class="actions">
+        <button id="example"><svg class="icon"><use href="#reset"/></svg><span data-text="example"></span></button>
+        <button class="primary" id="export"><svg class="icon"><use href="#download"/></svg><span data-text="export"></span></button>
+      </div>
+    </div>
+    <div class="editors">
+      <button id="reverse"><svg class="icon"><use href="#swap"/></svg></button>
+    </div>
+    <template id="panel">
+      <section class="panel">
+        <div class="filebar">
+          <label></label><span class="filename"></span>
+          <button class="load"><svg class="icon"><use href="#upload"/></svg><span data-text="load"></span></button>
+          <input type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="editor">
+          <pre class="numbers" aria-hidden="true"></pre>
+          <div class="field">
+            <pre class="paint" aria-hidden="true"></pre>
+            <textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" dir="ltr"></textarea>
+          </div>
+        </div>
+        <div class="error" role="alert" hidden></div>
+      </section>
+    </template>
+    <div class="results-head">
+      <h2 data-text="results"></h2>
+      <span id="status" role="status"></span>
+      <label class="syntax"><span data-text="syntax"></span>
+        <select id="syntax">
+          <option value="auto" data-text="auto"></option>
+          <option value="double">{{name}}</option>
+          <option value="single">{name}</option>
+          <option value="dollar">${name}</option>
+          <option value="off" data-text="off"></option>
+        </select>
+      </label>
+    </div>
+    <section class="report">
+      <div class="filters"></div>
+      <div id="rows"></div>
+      <button id="more" data-text="more" hidden></button>
+    </section>
+    <footer><span data-text="footer"></span><span>Locale Sieve · v0.1.0</span></footer>
+  </main>
+  <script>
+    'use strict';
+    // Both the CLI and the offline page use this module. No filesystem or DOM access.
+const own = (object, key) => Object.hasOwn(object, key);
+const kind = (value) => (value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value);
+const child = (path, key) => path + '/' + String(key).replaceAll('~', '~0').replaceAll('/', '~1');
+
+class CatalogError extends Error {
+  constructor(message, line = null) {
+    super(message);
+    this.name = 'CatalogError';
+    this.line = line;
+  }
+}
+
+// JSON.parse validates the grammar. A second pass indexes key locations before
+// duplicate properties can disappear from the comparison. Decode keys so that
+// "a" and "\u0061" in the same object count as a duplicate.
+function indexLines(text) {
+  const tokens = /"(?:[^"\\]|\\.)*"|[{}[\],:]|[^\s{}[\],:"]+/g;
+  const lines = new Map();
+  let end = 0;
+  let line = 1;
+  function next() {
+    const match = tokens.exec(text);
+    for (let i = end; i < match.index; i++) {
+      if (text[i] === '\n' || (text[i] === '\r' && text[i + 1] !== '\n')) line++;
+    }
+    end = tokens.lastIndex;
+    return match[0];
+  }
+  function visit(token, path, depth) {
+    if (depth > 128) throw new CatalogError('Nesting exceeds 128 levels', line);
+    const object = token === '{';
+    if (!object && token !== '[') return;
+    let index = 0;
+    let item = next();
+    while (item !== (object ? '}' : ']')) {
+      const key = object ? JSON.parse(item) : index++;
+      const pointer = child(path, key);
+      if (lines.has(pointer)) {
+        throw new CatalogError('Duplicate key ' + JSON.stringify(pointer), line);
+      }
+      lines.set(pointer, line);
+      if (object) {
+        next(); // colon
+        item = next();
+      }
+      visit(item, pointer, depth + 1);
+      item = next();
+      if (item === ',') item = next();
+    }
+  }
+  const start = next();
+  lines.set('', line);
+  visit(start, '', 0);
+  return lines;
+}
+
+function parseCatalog(input) {
+  const text = input.replace(/^\uFEFF/, '');
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch (error) {
+    const location = error.message.match(/line (\d+) column (\d+)/i);
+    // Do not echo translation contents from engine-specific error messages.
+    throw new CatalogError(
+      'Invalid JSON' + (location ? ' at column ' + location[2] : ''),
+      location ? Number(location[1]) : null,
+    );
+  }
+  if (kind(value) !== 'object') throw new CatalogError('Expected a JSON object at the root');
+  return { value, lines: indexLines(text) };
+}
+
+// Keep the interpolation style significant. Order and repetition can change
+// between languages. This is deliberately not a full ICU MessageFormat parser.
+function placeholders(text, syntax) {
+  const names = new Set();
+  const pattern =
+    /\{\{\s*(-\s*)?([\p{L}\p{N}\p{M}_.$-]+)\s*(?:,[^{}]*)?\}\}|\$\{\s*([\p{L}\p{N}\p{M}_.$-]+)\s*\}|(?<!\{)\{\s*([\p{L}\p{N}\p{M}_.$-]+)\s*\}(?!\})/gu;
+  for (const [, raw, double, dollar, single] of text.matchAll(pattern)) {
+    if (double && (syntax === 'auto' || syntax === 'double')) {
+      names.add('{{' + (raw ? '- ' : '') + double + '}}');
+    }
+    if (dollar && (syntax === 'auto' || syntax === 'dollar')) names.add('${' + dollar + '}');
+    if (single && (syntax === 'auto' || syntax === 'single')) names.add('{' + single + '}');
+  }
+  return names;
+}
+
+const syntaxes = ['auto', 'double', 'single', 'dollar', 'off'];
+
+function compareCatalogs(source, target, { syntax = 'auto' } = {}) {
+  if (!syntaxes.includes(syntax)) throw new RangeError('Unknown placeholder syntax: ' + syntax);
+  const issues = [];
+  let passed = 0;
+  function report(code, path, details = {}) {
+    issues.push({
+      code,
+      path,
+      sourceLine: source.lines.get(path) ?? null,
+      targetLine: target.lines.get(path) ?? null,
+      ...details,
+    });
+  }
+  function walk(a, b, path) {
+    const type = kind(a);
+    if (type !== kind(b)) {
+      report('type', path, { expected: type, actual: kind(b) });
+      return;
+    }
+    if (type === 'object' || type === 'array') {
+      for (const key of Object.keys(a)) {
+        const pointer = child(path, key);
+        if (own(b, key)) walk(a[key], b[key], pointer);
+        else report('missing', pointer);
+      }
+      for (const key of Object.keys(b)) {
+        if (!own(a, key)) report('extra', child(path, key));
+      }
+      return;
+    }
+    if (type === 'string') {
+      if (a.trim() && !b.trim()) {
+        report('empty', path);
+        return;
+      }
+      if (syntax !== 'off') {
+        const expected = placeholders(a, syntax);
+        const actual = placeholders(b, syntax);
+        const missing = [...expected].filter((name) => !actual.has(name));
+        const extra = [...actual].filter((name) => !expected.has(name));
+        if (missing.length || extra.length) {
+          report('placeholder', path, { missing, extra });
+          return;
+        }
+      }
+    }
+    passed++;
+  }
+  walk(source.value, target.value, '');
+  return { passed, issues };
+}
+
+function compare(sourceText, targetText, options) {
+  return compareCatalogs(parseCatalog(sourceText), parseCatalog(targetText), options);
+}
+
+function describeIssue(issue) {
+  switch (issue.code) {
+    case 'missing':
+      return 'Key missing from translation';
+    case 'extra':
+      return 'Key absent from source';
+    case 'empty':
+      return 'Translation is blank';
+    case 'type':
+      return 'Expected ' + issue.expected + ', got ' + issue.actual;
+    case 'placeholder':
+      return [
+        issue.missing.length && 'Missing ' + issue.missing.join(', '),
+        issue.extra.length && 'Unexpected ' + issue.extra.join(', '),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+  }
+}
+
+    const samples = ["{\n  \"checkout\": {\n    \"welcome\": \"Welcome, {{name}}!\",\n    \"items\": \"{count} items\",\n    \"shipping\": \"Shipping address\",\n    \"total\": \"Total\",\n    \"pay\": \"Pay now\"\n  },\n  \"cancel\": \"Cancel\"\n}","{\n  \"checkout\": {\n    \"welcome\": \"{{user}}님, 환영합니다!\",\n    \"items\": \"상품 {count}개\",\n    \"total\": \"\",\n    \"pay\": \"결제하기\",\n    \"coupon\": \"쿠폰 적용\"\n  },\n  \"cancel\": \"취소\"\n}"];
+    const labels = {
+  en: {
+    title: 'Compare translations',
+    hint: 'Drop a JSON file into each panel or paste your text. Results update as you type.',
+    example: 'Load example',
+    export: 'Export JSON',
+    load: 'Open file',
+    source: 'Source',
+    target: 'Translation',
+    local: 'Files stay on your device',
+    results: 'Results',
+    syntax: 'Placeholders',
+    auto: 'Auto',
+    off: 'Off',
+    footer: 'Select an issue to jump to its line. Paths use JSON Pointer.',
+    swap: 'Swap source and translation',
+    replace: 'Replace your edits with the example?',
+    all: 'All issues',
+    missing: 'Missing',
+    extra: 'Extra',
+    empty: 'Empty',
+    placeholder: 'Placeholder',
+    type: 'Type',
+    passed: ' passed',
+    clean: 'No issues found.',
+    invalid: 'Fix the input above to compare files.',
+    blank: 'Add both JSON objects to start.',
+    edited: 'Edited',
+    more: 'Show more',
+    read: 'Could not open this UTF-8 file.',
+    large: 'File exceeds 5 MiB. Try the CLI.',
+    many: 'Drop one file at a time.',
+    emptyData: 'No values to compare.',
+    waiting: 'Reading file…',
+  },
+  ko: {
+    title: '번역 파일 비교',
+    hint: '각 칸에 JSON 파일을 끌어다 놓거나 내용을 붙여 넣으세요. 입력하면 바로 검사합니다.',
+    example: '예제 불러오기',
+    export: 'JSON 저장',
+    load: '파일 열기',
+    source: '원본',
+    target: '번역본',
+    local: '파일은 기기 안에서만 처리됩니다',
+    results: '검사 결과',
+    syntax: '변수 형식',
+    auto: '자동',
+    off: '끄기',
+    footer: '문제를 누르면 해당 줄로 이동합니다. 경로는 JSON Pointer 형식입니다.',
+    swap: '원본과 번역본 바꾸기',
+    replace: '편집 중인 내용을 예제로 바꿀까요?',
+    all: '전체',
+    missing: '누락',
+    extra: '추가',
+    empty: '빈 값',
+    placeholder: '변수 불일치',
+    type: '자료형',
+    passed: '개 통과',
+    clean: '문제가 발견되지 않았습니다.',
+    invalid: '위 입력 오류를 해결하면 다시 검사합니다.',
+    blank: '두 칸 모두 JSON 객체를 입력하세요.',
+    edited: '편집됨',
+    more: '더 보기',
+    read: 'UTF-8 파일을 읽을 수 없습니다.',
+    large: '5 MiB를 초과합니다. CLI를 사용하세요.',
+    many: '한 번에 한 파일만 넣어 주세요.',
+    emptyData: '비교할 값이 없습니다.',
+    waiting: '파일을 읽는 중입니다…',
+  },
+};
+const $ = (selector) => document.querySelector(selector);
+const make = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+};
+function icon(id) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('icon');
+  const use = document.createElementNS(svg.namespaceURI, 'use');
+  use.setAttribute('href', '#' + id);
+  svg.append(use);
+  return svg;
+}
+let language = navigator.language.startsWith('ko') ? 'ko' : 'en';
+const t = (key) => labels[language][key];
+function explanation(issue) {
+  if (language === 'en') return describeIssue(issue);
+  switch (issue.code) {
+    case 'missing':
+      return '번역본에 키가 없습니다';
+    case 'extra':
+      return '원본에 없는 키입니다';
+    case 'empty':
+      return '번역이 비어 있습니다';
+    case 'type':
+      return '원본은 ' + issue.expected + ', 번역본은 ' + issue.actual + '입니다';
+    case 'placeholder':
+      return [
+        issue.missing.length && '누락 ' + issue.missing.join(', '),
+        issue.extra.length && '추가 ' + issue.extra.join(', '),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+  }
+}
+function inputError(error) {
+  const where = error.line
+    ? (language === 'ko' ? error.line + '줄' : 'Line ' + error.line) + ' · '
+    : '';
+  if (language === 'en') return where + error.message;
+  return (
+    where +
+    error.message
+      .replace(
+        /^Invalid JSON(?: at column (\d+))?/,
+        (_, col) => (col ? col + '열 · ' : '') + 'JSON 형식 오류',
+      )
+      .replace(/^Duplicate key /, '중복 키 ')
+      .replace(/^Expected a JSON object at the root/, '최상위 값은 JSON 객체여야 합니다')
+      .replace(/^Nesting exceeds 128 levels/, '중첩 깊이가 128단계를 초과합니다')
+  );
+}
+
+// Use text nodes even for invalid JSON. A plain textarea takes over for large edits.
+function paint(panel) {
+  const { area, backdrop, numbers } = panel;
+  const text = area.value;
+  const simple = text.length > 60000;
+  panel.node.classList.toggle('plain', simple);
+  numbers.hidden = simple;
+  backdrop.replaceChildren();
+  if (simple) return;
+  const count = text.split('\n').length;
+  numbers.textContent = Array.from({ length: count }, (_, i) => i + 1).join('\n');
+  const fragment = document.createDocumentFragment();
+  let last = 0;
+  for (const match of text.matchAll(/"(?:[^"\\\n]|\\.)*"(\s*:)?/g)) {
+    const end = match.index + match[0].length - (match[1]?.length ?? 0);
+    const value = text.slice(match.index, end);
+    fragment.append(text.slice(last, match.index), make('span', match[1] ? 'key' : 'string', value));
+    last = end;
+  }
+  fragment.append(text.slice(last), '\n');
+  backdrop.append(fragment);
+  sync(panel);
+}
+function sync({ area, backdrop, numbers }) {
+  backdrop.style.width = area.clientWidth + 'px';
+  backdrop.style.height = area.clientHeight + 'px';
+  backdrop.scrollTop = numbers.scrollTop = area.scrollTop;
+  backdrop.scrollLeft = area.scrollLeft;
+}
+function jump(panel, line) {
+  const { area } = panel;
+  const lines = area.value.split('\n');
+  const start = lines.slice(0, line - 1).join('\n').length + (line > 1 ? 1 : 0);
+  area.focus();
+  area.setSelectionRange(start, start + lines[line - 1].length);
+  area.scrollTop = (line - 1) * parseFloat(getComputedStyle(area).lineHeight) - area.clientHeight / 3;
+  area.scrollLeft = 0;
+  area.scrollIntoView({ block: 'nearest' });
+  sync(panel);
+}
+
+function setPanel(panel, text, filename) {
+  panel.request++;
+  panel.problem = '';
+  panel.file = filename;
+  panel.area.value = text;
+  panel.area.scrollTop = panel.area.scrollLeft = 0;
+  paint(panel);
+}
+
+async function openFile(panel, files) {
+  if (!files.length) return;
+  const file = files[0];
+  const request = ++panel.request;
+  filter = 'all';
+  panel.problem = files.length > 1 ? 'many' : file.size > 5 * 1024 * 1024 ? 'large' : 'waiting';
+  refresh();
+  if (panel.problem !== 'waiting') return;
+  try {
+    const bytes = await file.arrayBuffer();
+    if (panel.request !== request) return;
+    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    setPanel(panel, text, file.name);
+  } catch {
+    if (panel.request !== request) return;
+    panel.problem = 'read';
+  }
+  refresh();
+}
+
+function createPanel(id) {
+  const node = $('#panel').content.firstElementChild.cloneNode(true);
+  $('.editors').append(node);
+  const area = node.querySelector('textarea');
+  area.id = id;
+  node.querySelector('.error').id = id + '-error';
+  area.setAttribute('aria-describedby', id + '-error');
+  const label = node.querySelector('label');
+  label.htmlFor = id;
+  label.dataset.text = id;
+  const panel = {
+    node,
+    area,
+    request: 0,
+    backdrop: node.querySelector('.paint'),
+    numbers: node.querySelector('.numbers'),
+  };
+  const input = node.querySelector('input');
+  node.querySelector('.load').onclick = () => input.click();
+  input.onchange = () => {
+    openFile(panel, Array.from(input.files));
+    input.value = '';
+  };
+  node.ondragover = (event) => {
+    if (!event.dataTransfer.types.includes('Files')) return;
+    event.preventDefault();
+    node.classList.add('drag');
+  };
+  node.ondragleave = () => node.classList.remove('drag');
+  node.ondrop = (event) => {
+    node.classList.remove('drag');
+    if (event.dataTransfer.files.length) {
+      event.preventDefault();
+      openFile(panel, event.dataTransfer.files);
+    }
+  };
+  area.onscroll = () => sync(panel);
+  area.oninput = () => {
+    panel.request++;
+    panel.problem = '';
+    panel.file = '';
+    paint(panel);
+    refresh();
+  };
+  return panel;
+}
+const panels = [createPanel('source'), createPanel('target')];
+let report;
+let filter = 'all';
+let limit = 100;
+function renderRows() {
+  const rows = $('#rows');
+  rows.replaceChildren();
+  const issues = report.issues.filter((issue) => filter === 'all' || issue.code === filter);
+  for (const issue of issues.slice(0, limit)) {
+    const row = make('button', 'row');
+    const panel = issue.targetLine === null ? panels[0] : panels[1];
+    const line = issue.targetLine ?? issue.sourceLine;
+    const location = make('span', 'location', t(panel.area.id) + ':' + line);
+    location.append(icon('jump'));
+    row.append(
+      make('span', 'badge ' + issue.code, t(issue.code)),
+      make('code', '', issue.path),
+      make('span', 'detail', explanation(issue)),
+      location,
+    );
+    row.onclick = () => jump(panel, line);
+    rows.append(row);
+  }
+  $('#more').hidden = issues.length <= limit;
+  if (!issues.length)
+    rows.append(
+      make(
+        'div',
+        report.passed ? 'message clean' : 'message',
+        t(report.passed ? 'clean' : 'emptyData'),
+      ),
+    );
+}
+function refresh() {
+  let invalid = false;
+  const parsed = panels.map((panel) => {
+    const error = panel.node.querySelector('.error');
+    panel.node.querySelector('.filename').textContent = panel.file || t('edited');
+    error.textContent = panel.problem ? t(panel.problem) : '';
+    let doc;
+    if (!panel.problem && panel.area.value.trim()) {
+      try {
+        doc = parseCatalog(panel.area.value);
+      } catch (e) {
+        error.textContent = inputError(e);
+      }
+    }
+    error.hidden = !error.textContent;
+    if (!error.hidden) invalid = true;
+    panel.area.setAttribute('aria-invalid', String(!error.hidden));
+    return doc;
+  });
+  $('#reverse').disabled = panels.some((p) => p.problem);
+  const status = $('#status');
+  const filters = $('.filters');
+  filters.replaceChildren();
+  status.replaceChildren();
+  limit = 100;
+  report = null;
+  $('#export').disabled = true;
+  $('#more').hidden = true;
+  if (!parsed.every(Boolean)) {
+    $('#rows').replaceChildren(make('div', 'message', t(invalid ? 'invalid' : 'blank')));
+    return;
+  }
+  const syntax = $('#syntax').value;
+  report = { syntax, ...compareCatalogs(...parsed, { syntax }) };
+  $('#export').disabled = false;
+  status.append(icon('ok'), String(report.passed) + t('passed'));
+  if (report.issues.length) {
+    const counts = { all: report.issues.length };
+    for (const { code } of report.issues) counts[code] = (counts[code] || 0) + 1;
+    if (!counts[filter]) filter = 'all';
+    for (const [code, count] of Object.entries(counts)) {
+      const button = make('button', '', t(code));
+      button.setAttribute('aria-pressed', String(filter === code));
+      button.append(make('span', '', count));
+      button.onclick = () => {
+        filter = code;
+        limit = 100;
+        for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+        renderRows();
+      };
+      filters.append(button);
+    }
+  } else filter = 'all';
+  renderRows();
+}
+function localize(lang) {
+  language = document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-text]')) el.textContent = t(el.dataset.text);
+  for (const panel of panels) {
+    panel.node.querySelector('.load').setAttribute('aria-label', t('load') + ' · ' + t(panel.area.id));
+  }
+  for (const id of ['en', 'ko']) $('#' + id).setAttribute('aria-pressed', String(lang === id));
+  $('#reverse').title = t('swap');
+  $('#reverse').setAttribute('aria-label', t('swap'));
+  $('#syntax').setAttribute('aria-label', t('syntax'));
+  refresh();
+}
+function loadExamples() {
+  panels.forEach((panel, i) => setPanel(panel, samples[i], i ? 'ko.json' : 'en.json'));
+  $('#syntax').value = 'auto';
+  filter = 'all';
+}
+$('#example').onclick = () => {
+  if (panels.some((p, i) => p.area.value !== samples[i]) && !confirm(t('replace'))) return;
+  loadExamples();
+  refresh();
+};
+$('#reverse').onclick = () => {
+  const copy = panels.map((p) => [p.area.value, p.file]);
+  panels.forEach((p, i) => setPanel(p, ...copy[1 - i]));
+  filter = 'all';
+  refresh();
+};
+$('#export').onclick = () => {
+  if (!report) return;
+  const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
+  const link = make('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'locale-sieve-report.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+$('#en').onclick = () => localize('en');
+$('#ko').onclick = () => localize('ko');
+$('#more').onclick = () => {
+  limit += 100;
+  renderRows();
+};
+$('#syntax').onchange = refresh;
+window.addEventListener('resize', () => panels.forEach(sync));
+loadExamples();
+localize(language);
+
+  </script>
+</body>
+</html>

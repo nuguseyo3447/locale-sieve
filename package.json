@@ -1,0 +1,29 @@
+{
+  "name": "locale-sieve",
+  "version": "0.1.0",
+  "description": "Check JSON translation keys and placeholders offline, in a browser or in CI.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "locale-sieve": "./bin/locale-sieve.js"
+  },
+  "exports": "./src/core.js",
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "locale-sieve.html",
+    "README.ko.md",
+    "docs",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "check": "node scripts/build.js --check && npm test",
+    "test:browser": "node scripts/browser-smoke.js"
+  }
+}

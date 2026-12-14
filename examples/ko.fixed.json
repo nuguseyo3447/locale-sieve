@@ -1,0 +1,10 @@
+{
+  "checkout": {
+    "welcome": "{{name}}님, 환영합니다!",
+    "items": "상품 {count}개",
+    "shipping": "배송지",
+    "total": "합계",
+    "pay": "결제하기"
+  },
+  "cancel": "취소"
+}
