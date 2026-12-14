@@ -1,6 +1,6 @@
 # Locale Sieve
 
-[한국어](README.ko.md) · [Offline app](locale-sieve.html) · [Examples](examples) · [Contributing](CONTRIBUTING.md)
+[한국어](README.ko.md) · [Download HTML](https://github.com/nuguseyo3447/locale-sieve/raw/refs/heads/main/locale-sieve.html) · [Releases](https://github.com/nuguseyo3447/locale-sieve/releases) · [Examples](examples) · [Contributing](CONTRIBUTING.md)
 
 Catch broken JSON translations before a release. If `Welcome, {{name}}!` becomes `{{user}}님, 환영합니다!`, Locale Sieve shows which variable disappeared, what replaced it and where to fix it.
 

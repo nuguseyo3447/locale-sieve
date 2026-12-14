@@ -1,6 +1,6 @@
 # Locale Sieve
 
-[English](README.md) · [오프라인 앱](locale-sieve.html) · [예제 파일](examples) · [기여 안내](CONTRIBUTING.md)
+[English](README.md) · [HTML 다운로드](https://github.com/nuguseyo3447/locale-sieve/raw/refs/heads/main/locale-sieve.html) · [릴리스](https://github.com/nuguseyo3447/locale-sieve/releases) · [예제 파일](examples) · [기여 안내](CONTRIBUTING.md)
 
 `Welcome, {{name}}!`을 `{{user}}님, 환영합니다!`로 번역하면 프로그램이 이름을 표시하지 못할 수 있습니다. Locale Sieve는 번역 JSON을 비교해 사라진 변수와 새로 생긴 변수를 보여 주고, 수정할 줄로 안내합니다.
 
